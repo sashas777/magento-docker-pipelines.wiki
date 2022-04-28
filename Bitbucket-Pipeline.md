@@ -26,7 +26,7 @@ To setup pipeline:
 2. Rename it to bitbucket-pipelines.yml 
 3. Make changes if necessary ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#changes-to-the-yml-file))
 
-# Pipeline For a Composer Module And Module Installation, Compilation
+# Pipeline For a Composer Module And Module Installation, DI Compilation
 
 1. Copy the example YML file: https://github.com/sashas777/magento-docker-pipelines/blob/master/pipelines/BitBucket_Pipelines/bitbucket-pipelines.yml to the Bitbucket repository root.
 2. Make changes if necessary ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#changes-to-the-yml-file))
@@ -34,10 +34,20 @@ To setup pipeline:
 # Changes To The YML File
 There are multiple changes that may apply for a pipeline.
 
-## Pipeline trigger
+## Pipeline triggers
+The each pipeline triggers build after commit to the repository's master branch. This can be changed at the line:
+```
+  branches:
+    master:
+```
+There are more information about [Pipeline Triggers](https://support.atlassian.com/bitbucket-cloud/docs/pipeline-triggers/)
 
 ## Add a 3rd Party Composer Credentials
 When you use a 3rd party composer module with a custom credentials you will need to add a new line to the bitbucket-pipelines.yml file. 
+1. Find a line `composer config --global http-basic.repo.magento.com $MAGENTO_USER $MAGENTO_PASS` 
+2. Duplicate the line
+3. Change variables and composer URL
+
 For example repository variables were CUSTOM_USER and CUSTOM_PASS and a 3rd party composer URL is repo.custom.com:
 
 ```
@@ -52,10 +62,29 @@ script:
  
 ```
 
-## PHP Version
+**NOTE:** In the case where your pipeline have multiple lines: `composer config --global http-basic.repo.magento.com $MAGENTO_USER $MAGENTO_PASS` then you will need to add a 3rd party config after the each line.
 
-## Elastic Search Version
+## PHP Version
+The PHP image version can be changed at the line:
+```
+image: sashas777/magento-php:7.4-cli
+```
+
+## ElasticSearch Version
+The ElasticSearch image version can be changed at the line:
+```
+image: sashas777/magento-elasticsearch:7.9.3
+```
 
 ## MariaDB Version
-
+The MariaDB image version can be changed at the line:
+```
+image: mariadb:10.2
+```
 ## Magento Version
+The Magento image version can be changed at the line:
+
+```
+composer create-project --repository-url=https://repo.magento.com/  magento/project-community-edition . --no-interaction --no-ansi --no-dev
+```
+You can change Magento version based on [Magento Installation Guide](https://devdocs.magento.com/guides/v2.4/install-gde/composer.html#get-the-metapackage)
