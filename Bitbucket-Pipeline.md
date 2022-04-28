@@ -28,21 +28,30 @@ In this case you will need to revise a bitbucket-pipelines.yml file where you wi
 To setup pipeline: 
 1. Copy the example YML file: https://github.com/sashas777/magento-docker-pipelines/blob/master/pipelines/BitBucket_Pipelines/composer_module_bitbucket-pipelines.yml to the Bitbucket repository root.
 2. Rename it to bitbucket-pipelines.yml 
-3. Make changes if necessary  ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/#changes-to-the-bitbucket-yml-file))
+3. Make changes if necessary  ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#changes-to-the-yml-file))
 
 # Pipeline For a Module Installation And Compilation
 To setup pipeline: 
 1. Copy the example YML file: https://github.com/sashas777/magento-docker-pipelines/blob/master/pipelines/BitBucket_Pipelines/module_installation_bitbucket-pipelines.yml to the Bitbucket repository root.
 2. Rename it to bitbucket-pipelines.yml 
-3. Make changes if necessary ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/#changes-to-the-bitbucket-yml-file))
+3. Make changes if necessary ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#changes-to-the-yml-file))
 
 # Pipeline For a Composer Module And Module Installation, Compilation
 
 1. Copy the example YML file: https://github.com/sashas777/magento-docker-pipelines/blob/master/pipelines/BitBucket_Pipelines/bitbucket-pipelines.yml to the Bitbucket repository root.
-2. Make changes if necessary ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/#changes-to-the-bitbucket-yml-file))
+2. Make changes if necessary ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#changes-to-the-yml-file))
 
 # Changes To The YML File
 There are multiple changes that may apply for a pipeline.
 
 ## Pipeline trigger
- 
+
+## A 3rd Party Composer Credentials
+
+## PHP Version
+
+## Elastic Search Version
+
+## MariaDB Version
+
+## Magento Version
