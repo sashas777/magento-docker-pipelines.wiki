@@ -42,12 +42,12 @@ For example repository variables were CUSTOM_USER and CUSTOM_PASS and a 3rd part
 
 ```
 ....
-          name: Build
-          script:
-            - composer config --global http-basic.repo.magento.com $MAGENTO_USER $MAGENTO_PASS
-            - composer config --global http-basic.repo.custom.com $CUSTOM_USER $CUSTOM_PASS --- The new line with a new keys
-            - composer require --dev thesgroup/magento2-testing-framework --no-update
-            - composer install --no-suggest --no-ansi --no-interaction --no-scripts
+name: Build
+script:
+  - composer config --global http-basic.repo.magento.com $MAGENTO_USER $MAGENTO_PASS
+  - composer config --global http-basic.repo.custom.com $CUSTOM_USER $CUSTOM_PASS --- The new line with a new keys
+  - composer require --dev thesgroup/magento2-testing-framework --no-update
+  - composer install --no-suggest --no-ansi --no-interaction --no-scripts
 ....
  
 ```
