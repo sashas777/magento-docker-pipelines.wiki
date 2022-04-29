@@ -4,6 +4,7 @@ It contains:
 - Portainer - Container management system
 - MailHog - An Email catcher. Emails from all containers will be delivered to the MailHog
 - MariaDB - Database. The database instance is shared between containers what let you use several containers at the same time.
+- Adminer - Database management.
 
 ## Get Started
 For the basic usage you don't need to modify any of this configurations
@@ -15,6 +16,7 @@ For the basic usage you don't need to modify any of this configurations
 127.0.0.1 traefik.local.test
 127.0.0.1 portainer.local.test
 127.0.0.1 mailhog.local.test
+127.0.0.1 adminer.local.test
 ```
 **NOTE:** The hosts file location may be unique to a OS. The common hosts file path is C:\Windows\System32\drivers\etc for Windows or /etc/hosts for Linux
 
@@ -25,11 +27,11 @@ For the basic usage you don't need to modify any of this configurations
 ## Access
 | Service| Host | Username/Password         |
 |:--------------------|:-----|:---------------|
-| Traefik   | https://traefik.local.test   | N/A |
-| Portainer   | https://portainer.local.test| admin/admin         |
-| Mailhog | https://mailhog.local.test|N/A  |
+| Traefik   | https://traefik.local.test/   | N/A |
+| Portainer   | https://portainer.local.test/| admin/admin         |
+| Mailhog | https://mailhog.local.test/|N/A  |
 | Database | 127.0.0.1:3306| root/magento2 OR magento2/magento2  |
-
+| Adminer | https://adminer.local.test/| N/A  |
 **NOTE:** The **Portainer** may give an option to select which environment you want to use. In this case select "Docker"
 ![image](https://user-images.githubusercontent.com/6912470/165885754-8dd9f6fa-a400-4936-8cc6-3752d8027887.png)
 
