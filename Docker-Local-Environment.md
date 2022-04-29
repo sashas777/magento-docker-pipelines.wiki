@@ -12,8 +12,8 @@ For the predefined configurations you need to:
 1. Create a project directory.
 2. Copy a YML with a pre-configured values based on your selection to the project directory.
 3. Copy .env  and global.env file to the project directory.
-- [The Latest .env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/.env)
-- [The Latest global.env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/.env)
+- [The Latest Version Of The .env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/.env)
+- [The Latest Version Of The global.env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/global.env)
 4. Create an empty directory with name: dev  (Optional)
 5. Rename the YML file to docker-compose.yml
 6. Edit .env file [Instructions](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#edit-the-env-file)
