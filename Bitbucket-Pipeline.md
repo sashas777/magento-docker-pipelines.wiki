@@ -1,6 +1,8 @@
-## Enable Pipelines and Set Bitbucket Variables
+## Enable Pipelines and Add Variables
+### Enable Pipelines
 To configure pipeline, in Bitbucket go to your repository, open "Repository Settings" from the left navigation bar and select Pipelines->Settings->Enable pipelines. 
 
+### Add Variables
 Then open "Repository Variables" and add at least two variables: MAGENTO_USER and MAGENTO_PASS.
 These would be Magento composer keys that can be generated at [Magento Commerce Marketplace](https://devdocs.magento.com/guides/v2.4/install-gde/prereq/connect-auth.html) 
 
