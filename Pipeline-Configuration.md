@@ -1,3 +1,9 @@
+## Before You Get Started
+1. Verify that you have a repository and admin access to it.
+2. Verify that you have Magento 2 composer keys
+
+## Get Started
+
 There are several options on which pipeline script to use based on the tests you want to perform. You may combine a several pipeline configurations as a different steps. 
 
 The pipeline leverages the [Magento Testing Framework](https://github.com/sashas777/magento2-testing-framework) to test a code.
