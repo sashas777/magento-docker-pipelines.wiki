@@ -5,6 +5,11 @@ The docker local environment containers in the basic configuration have 3 files 
 - dev - The directory used to keep stored data for containers and advanced settings
 - src - The directory with a Magento 2 source code
 
+Example of the directory structure:
+
+![image](https://user-images.githubusercontent.com/6912470/165895975-2ed8b614-cdea-45b5-8212-3833015b9e3f.png)
+
+
 ## Before You Get Started
 1. Install, run and verify that [Docker Local Services](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Services) working properly.
 
