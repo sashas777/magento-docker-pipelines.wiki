@@ -16,7 +16,7 @@ For the predefined configurations you need to:
 - [The Latest global.env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/.env)
 4. Create an empty directory with name: dev  (Optional)
 5. Rename the YML file to docker-compose.yml
-6. Edit .env file
+6. Edit .env file [Instructions](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#edit-the-env-file)
 7. Edit global.env file (Optional)
 8. Edit docker-compose.yml (Optional)
 9. Add entry to the OS hosts file. For example: mag22.test
