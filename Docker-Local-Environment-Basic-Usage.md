@@ -4,7 +4,7 @@
 
 ##
 
-**NOTE:** The parameter `-u www` may be skipped in the case of file permission issues.
+**NOTE:** The parameter `-u www` may be skipped in the commands below where there is a file permission issue.
 
 ## Install Magento 2 Cron
 The following command installs Magento 2 cron to the PHP CLI container crontab:
