@@ -68,3 +68,14 @@ docker-compose up -d
 - Magento 2 + Redis + Elasticsearch + RabbitMQ
 - Magento 2 + Redis + Elasticsearch + RabbitMQ + Varnish
 - Magento 2 + Redis + Elasticsearch + RabbitMQ + PWA
+
+## Access
+**NOTE:** The ${WEBSITE_DOMAIN} variable replaced based on configuration at the .env file. [(Instructions)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#edit-the-env-file)
+
+The following example where .env file has the value `WEBSITE_DOMAIN=mag22.test`
+| Service| Host | Description         |
+|:--------------------|:-----|:---------------|
+| Magento 2 Website| ${WEBSITE_DOMAIN}   | Example: `mag22.test` |
+| Elasticsearch| elasticsearch.${WEBSITE_DOMAIN} | Example: `elasticsearch.mag22.test` |
+| RabbitMQ| rabbitmq.${WEBSITE_DOMAIN} | Example: `rabbitmq.mag22.test`  |
+| Redis | redis.${WEBSITE_DOMAIN} |  Example: `redis.mag22.test`  |
