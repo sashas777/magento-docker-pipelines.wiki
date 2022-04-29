@@ -37,7 +37,7 @@ Example:
 docker-compose exec -u www cli bin/magento cron:install
 ```
 
-## Spin up a New Container And Access A Terminal
+## Spin Up a New Container And Access a Terminal
 The example for the php cli container:
 ```
 docker-compose run -u www cli bash
