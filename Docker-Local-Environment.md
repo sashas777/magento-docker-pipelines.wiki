@@ -10,7 +10,7 @@ The docker local environment container in the basic configuration 3 files and ma
 ## Get Started In 10 Steps
 For the predefined configurations you need to: 
 1. Create a project directory.
-2. Copy a YML with a pre-configured values based on your selection to the project directory.
+2. Copy a YML file with a pre-configured values to the project directory. [List Of Pre-configured YML Files](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#pre-configured-local-environment-yml-files)
 3. Copy .env  and global.env file to the project directory.
 - [The Latest Version Of The .env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/.env)
 - [The Latest Version Of The global.env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/global.env)
