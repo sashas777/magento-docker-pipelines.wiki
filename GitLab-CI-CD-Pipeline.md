@@ -1,3 +1,9 @@
+## Before Start
+
+Please review the [Pipeline Configuration](https://github.com/sashas777/magento-docker-pipelines/wiki/Pipeline-Configuration)
+
+***
+
 ## Enable GitLab CI/CD and Add Variables
 
 ### Enable GitLab CI/CD Pipelines
