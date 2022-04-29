@@ -10,7 +10,7 @@ You can find more information regarding pipeline at the [Bitbucket Pipeline Offi
 
 ### Additional repository variables (Optional)
 You may need to add more variables in the case where you use a 3rd party modules that require composer authentication. In the most cases you will have these keys at the auth.json file in your Magento 2 root folder. 
-After you add a custom variables you will need to make [changes to a pipeline YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#a-3rd-party-composer-credentials). 
+After you add a custom variables you will need to make [changes to a pipeline YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#add-a-3rd-party-composer-credentials). 
 
 ***
 
