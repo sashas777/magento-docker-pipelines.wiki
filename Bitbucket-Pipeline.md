@@ -34,6 +34,8 @@ To setup pipeline:
 1. Copy the example YML file: https://github.com/sashas777/magento-docker-pipelines/blob/master/pipelines/BitBucket_Pipelines/bitbucket-pipelines.yml to the Bitbucket repository root.
 2. Make changes if necessary ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#changes-to-the-yml-file))
 
+***
+
 ## Changes To The YML File
 There are multiple changes that may apply for a pipeline.
 
