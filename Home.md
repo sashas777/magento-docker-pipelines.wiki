@@ -10,4 +10,4 @@ Local environment configuration files.
 Start with the article [Pipeline configuration files.](https://github.com/sashas777/magento-docker-pipelines/wiki/Pipeline-Configuration) and then select a platform for pipeline:
 
  - [Bitbucket Pipeline](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline)
- - [GitLab CI/CD Pipeline](https://github.com/sashas777/magento-docker-pipelines/wiki/Gitlab-Pipelines)
+ - [GitLab CI/CD Pipeline](https://github.com/sashas777/magento-docker-pipelines/wiki/GitLab-CI-CD-Pipeline)
