@@ -27,7 +27,7 @@ An Example:
 
 ### Additional Repository Variables (Optional)
 You may need to add more variables in the case where you use a 3rd party modules that require composer authentication. In the most cases you will have these keys at the auth.json file in your Magento 2 root folder. 
-After you add a custom variables you will need to make [changes to a pipeline YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#add-a-3rd-party-composer-credentials). 
+After you add a custom variables you will need to make [changes to a pipeline YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Gitlab-Pipelines#add-a-3rd-party-composer-credentials). 
 
 ### More information
 - [Enable CI/CD in a project](https://docs.gitlab.com/ee/ci/enable_or_disable_ci.html#enable-cicd-in-a-project)
@@ -40,7 +40,7 @@ After you add a custom variables you will need to make [changes to a pipeline YM
 To setup pipeline: 
 1. Copy the example YML file: https://github.com/sashas777/magento-docker-pipelines/blob/master/pipelines/GitLab_CI/composer_module.gitlab-ci.yml to the repository root.
 2. Rename it to .gitlab-ci.yml
-3. Make changes if necessary  ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#changes-to-the-yml-file))
+3. Make changes if necessary  ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Gitlab-Pipelines#add-a-3rd-party-composer-credentials))
 
 ## Changes To The YML File
 There are multiple changes that may apply for a pipeline.
