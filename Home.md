@@ -7,7 +7,7 @@ There are 2 folders at the repository:
 Local environment configuration files.
 
 ## pipelines
-[Pipeline configuration files.](https://github.com/sashas777/magento-docker-pipelines/wiki/Pipeline-Configuration)
+Start with [Pipeline configuration files.](https://github.com/sashas777/magento-docker-pipelines/wiki/Pipeline-Configuration) and then select a platform for pipeline:
 
  - [Bitbucket Pipeline](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline)
  - [GitLab CI/CD Pipeline](https://github.com/sashas777/magento-docker-pipelines/wiki/Gitlab-Pipelines)
