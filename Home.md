@@ -9,7 +9,7 @@ The recommended path:
 1. [Docker Local Services](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Services) 
 2. [Docker Local Environment For A New Project](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment-For-A-New-Project)
 3. [Docker Local Environment Basic Usage](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment-Basic-Usage)
-4. [Docker Local Environment Advanced Configuration] (https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment-Advanced-Configuration)
+4. [Docker Local Environment Advanced Configuration](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment-Advanced-Configuration)
 
 ## pipelines
 Pipelines configuration files.
