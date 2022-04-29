@@ -10,4 +10,4 @@ Local environment configuration files.
 [Pipeline configuration files.](https://github.com/sashas777/magento-docker-pipelines/wiki/Pipeline-Configuration)
 
  - [Bitbucket Pipeline](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline)
- - GitLab Pipeline
+ - [GitLab CI/CD Pipeline](https://github.com/sashas777/magento-docker-pipelines/wiki/Gitlab-Pipelines)
