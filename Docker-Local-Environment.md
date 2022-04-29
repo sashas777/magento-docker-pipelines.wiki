@@ -51,3 +51,8 @@ docker-compose stop
 docker-compose pull
 docker-compose up -d  
 ```
+
+## Pre-configured Local Environment YML Files
+- Magento 2 + Redis + ElasticSearch + RabbitMQ
+- Magento 2 + Redis + ElasticSearch + RabbitMQ + Varnish
+- Magento 2 + Redis + ElasticSearch + RabbitMQ + PWA
