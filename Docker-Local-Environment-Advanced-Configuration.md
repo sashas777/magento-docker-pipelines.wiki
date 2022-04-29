@@ -17,3 +17,41 @@
 | COMPOSER_MAGENTO_USERNAME|   [Magento 2 Composer MAGEID](https://devdocs.magento.com/guides/v2.4/install-gde/prereq/connect-auth.html)   |
 | COMPOSER_MAGENTO_PASSWORD|   [Magento 2 Composer TOKEN](https://devdocs.magento.com/guides/v2.4/install-gde/prereq/connect-auth.html) |
 | PHP_IDE_CONFIG| XDebug server name for PHPStorm configuration <br/> Default: `serverName=magento`|
+| MAGENTO_ROOT| Magento directory inside a container. <br/> Default: `/var/www/magento`|
+ 
+## Change a Docker Image
+When you want to use a different version of php, elasticsearch,redis or other service you may change it at the image node:
+```
+image: 'sashas777/magento-php:7.4-fpm'
+```
+There is a [List of Available Images](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Images)
+
+Add a request for a new image at the [Github Issue Tracker](https://github.com/sashas777/magento-docker-pipelines/issues).
+
+## PHP Sendmail
+All PHP containers have Sendmail connected to the MailHog served by [Local Services](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Services).
+
+You may rewrite it at a container level. Create file at `./dev/phpmail.ini` with custom configuration then modify the docker-compose.yml file by adding the following line to the volumes section of the fpm service. The modified volumes section would look like:
+```
+volumes:
+- ./src:/var/www/magento:rw
+- ./dev/php-mail.ini:/usr/local/etc/php/conf.d/zz-mail.ini
+```
+
+## Multi-Domains Configuration
+By the default Nginx configured for one website. [(Configuration)](https://github.com/sashas777/magento-docker/blob/master/nginx/1.9/etc/mapping.conf)
+If you wish to modify it you can rewrite it at the dock-compose.yml file by adding the following line to the volumes section of the **web** service. 
+
+/mapping.conf file with the configuration you need and then modify the docker-compose.yml file by adding the following line for web service:
+- ./dev/mapping.conf:/etc/nginx/conf.d/a-mapping.conf
+
+```
+volumes:
+- ./src:/var/www/magento:rw
+- ./dev/mapping.conf:/etc/nginx/conf.d/a-mapping.conf
+
+``
+
+## XDebug
+##  Fpm/Web/Cli/Nginx/Varnish
+
