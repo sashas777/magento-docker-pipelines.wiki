@@ -1,4 +1,4 @@
-## Before Start
+## Before You Get Started
 
 1. Review the [Pipeline Configuration](https://github.com/sashas777/magento-docker-pipelines/wiki/Pipeline-Configuration)
 
