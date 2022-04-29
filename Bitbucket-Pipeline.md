@@ -8,11 +8,12 @@ These would be Magento composer keys that can be generated at [Magento Commerce 
 
 <img src="https://user-images.githubusercontent.com/6912470/165829591-1aaf86e2-8a0c-4954-8395-8bc184456d75.png" height="400">
 
-You can find more information regarding pipeline at the [Bitbucket Pipeline Official Docs](https://support.atlassian.com/bitbucket-cloud/docs/configure-your-pipeline/)
-
-### Additional repository variables (Optional)
+### Additional Repository Variables (Optional)
 You may need to add more variables in the case where you use a 3rd party modules that require composer authentication. In the most cases you will have these keys at the auth.json file in your Magento 2 root folder. 
 After you add a custom variables you will need to make [changes to a pipeline YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#add-a-3rd-party-composer-credentials). 
+
+### More information
+- [Bitbucket Pipeline Official Docs](https://support.atlassian.com/bitbucket-cloud/docs/configure-your-pipeline/)
 
 ***
 
