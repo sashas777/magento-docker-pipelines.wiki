@@ -9,11 +9,13 @@ It contains:
 ## Before You Get Started
 1. Install docker and docker-compose
 
+**NOTE:** On Linux you may need to add `sudo` before docker commands.
+
 ## Get Started
 For the basic usage you don't need to modify any of this configurations
 1. Copy folder Local_Services to your local machine
 2. Navigate into the directory Local_Services 
-3. Execute `docker-compose up -d` to start containers. **NOTE:** On Linux you may need to add `sudo` before docker commands.
+3. Execute `docker-compose up -d` to start containers.
 4. Add entries to your local hosts file:
 ```
 127.0.0.1 traefik.local.test
@@ -23,7 +25,7 @@ For the basic usage you don't need to modify any of this configurations
 ```
 **NOTE:** The hosts file location may be unique to a OS. The common hosts file path is C:\Windows\System32\drivers\etc for Windows or /etc/hosts for Linux
 
-5. Verify in browser each of the urls above. 
+5. Verify in browser each of the Urls above. 
 
 **NOTE:** At the first time when you will try to open any of urls there might be a message about invalid SSL certificate. The environment uses self-signed SSL certificate that's the reason of this message.
 
@@ -51,7 +53,9 @@ docker-compose pull
 docker-compose up -d 
 ```
 
-### MariaDB Configuration
+### MariaDB
+
+#### Customization f my.conf 
 You will notice a directory `mysql` with a single file `custom-config.cnf`. You can add adjustments to the MariaDB default configuration to this file.
 After you revised the file you need to restart containers to apply changes. From the Local_Services directory run following commands:
 
@@ -59,4 +63,14 @@ After you revised the file you need to restart containers to apply changes. From
 docker-compose stop
 docker-compose up -d 
 ```
-**NOTE:** On Linux you may need to add `sudo` before docker commands.
+
+#### Database Dump
+The example of the database dump command for database named mag22: 
+
+```
+docker-compose exec db sh -c 'exec mysqldump -umagento2 -pmagento2 mag22' >  {path}/dump.sql
+```
+**NOTE:** You may need to change the username and password for a database. The example uses credentials from the [Access Section](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Services#access) 
+
+
+
