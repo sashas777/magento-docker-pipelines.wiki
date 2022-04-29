@@ -42,28 +42,6 @@ docker-compose up -d
 | WEBSITE_DOMAIN| Y | A Local domain for a Magento 2 project. <br/> Example: `mag22.test` |
 | PROJECT_NAME| Y | The project name should be unique in order to run several projects at the same time. Usually it is part of the domain above.<br/> Example: `mag22`  |
 
-### Install Magento 2 Cron
-The following command installs Magento 2 cron to the PHP CLI container crontab:
-
-```
-docker-compose exec -u www cli bin/magento cron:install
-```
-
-### Update Settings
-When any new changes has been added to docker-compose.yml, .env or global.env file you will need to restart containers. You can  run the following commands from the project directory:
-```
-docker-compose stop
-docker-compose up -d 
-```
-
-### Update Container's Images
-When you want to update container's images run the following commands from the project directory:
-```
-docker-compose stop
-docker-compose pull
-docker-compose up -d  
-```
-
 ## Pre-configured Local Environment YML Files
 - Magento 2 + Redis + Elasticsearch + RabbitMQ
 - Magento 2 + Redis + Elasticsearch + RabbitMQ + Varnish
