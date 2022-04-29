@@ -6,6 +6,9 @@ It contains:
 - MariaDB - The database instance, it is shared between containers what let you use several containers at the same time.
 - Adminer - A database management tool.
 
+## Before You Get Started
+1. Install docker and docker-compose
+
 ## Get Started
 For the basic usage you don't need to modify any of this configurations
 1. Copy folder Local_Services to your local machine
