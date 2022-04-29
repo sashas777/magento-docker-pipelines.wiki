@@ -9,14 +9,18 @@ It contains:
 For the basic usage you don't need to modify any of this configurations
 1. Copy folder Local_Services to your local machine
 2. Navigate into the directory Local_Services 
-3. Execute `docker-compose up -d` to start containers
+3. Execute `docker-compose up -d` to start containers. **NOTE:** On Linux you may need to add `sudo` before docker commands.
 4. Add entries to your local hosts file:
 ```
 127.0.0.1 traefik.local.test
 127.0.0.1 portainer.local.test
 127.0.0.1 mailhog.local.test
 ```
+**NOTE:** The hosts file location may be unique to a OS. The common hosts file path is C:\Windows\System32\drivers\etc for Windows or /etc/hosts for Linux
+
 5. Verify in browser each of the urls above. 
+
+**NOTE:** At the first time when you will try to open any of urls there might be a message about invalid SSL certificate. The environment uses self-signed SSL certificate that's the reason of this message.
 
 ## Access
 | Service| Host | Username/Password         |
@@ -25,6 +29,9 @@ For the basic usage you don't need to modify any of this configurations
 | Portainer   | https://portainer.local.test| admin/admin         |
 | Mailhog | https://mailhog.local.test|N/A  |
 | Database | 127.0.0.1:3306| root/magento2 OR magento2/magento2  |
+
+**NOTE:** The **Portainer** may give an option to select which environment you want to use. In this case select "Docker"
+![image](https://user-images.githubusercontent.com/6912470/165885754-8dd9f6fa-a400-4936-8cc6-3752d8027887.png)
 
 ## Advanced Usage
 
@@ -36,4 +43,4 @@ After you revised the file you need to restart containers to apply changes. From
 docker-compose stop
 docker-compose up -d 
 ```
-
+**NOTE:** On Linux you may need to add `sudo` before docker commands.
