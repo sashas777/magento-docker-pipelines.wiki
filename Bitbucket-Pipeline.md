@@ -4,7 +4,7 @@ To configure pipeline, in Bitbucket go to your repository, open "Repository Sett
 Then open "Repository Variables" and add at least two variables: MAGENTO_USER and MAGENTO_PASS.
 These would be Magento composer keys that can be generated at [Magento Commerce Marketplace](https://devdocs.magento.com/guides/v2.4/install-gde/prereq/connect-auth.html) 
 
-![image](https://user-images.githubusercontent.com/6912470/165829591-1aaf86e2-8a0c-4954-8395-8bc184456d75.png)
+<img src="https://user-images.githubusercontent.com/6912470/165829591-1aaf86e2-8a0c-4954-8395-8bc184456d75.png" height="400">
 
 You can find more information regarding pipeline at the [Bitbucket Pipeline Official Docs](https://support.atlassian.com/bitbucket-cloud/docs/configure-your-pipeline/)
 
