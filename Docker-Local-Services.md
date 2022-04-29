@@ -39,6 +39,15 @@ For the basic usage you don't need to modify any of this configurations
 
 ## Advanced Usage
 
+### Update Container's Images
+When you want to update container's images run the following commands from the Local_Services directory:
+
+```
+docker-compose stop
+docker-compose pull
+docker-compose up -d 
+```
+
 ### MariaDB Configuration
 You will notice a directory `mysql` with a single file `custom-config.cnf`. You can add adjustments to the MariaDB default configuration to this file.
 After you revised the file you need to restart containers to apply changes. From the Local_Services directory run following commands:
