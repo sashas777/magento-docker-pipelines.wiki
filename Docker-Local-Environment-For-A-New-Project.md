@@ -2,7 +2,7 @@ The docker local environment containers in the basic configuration have 3 files 
 - .env - Environment variables configuration
 - docker-compose.yml - Docker compose stack
 - global.env - Docker environment variables configuration
-- dev - The directory used to keep data for containers and advanced settings (Optional)
+- dev - The directory used to keep stored data for containers and advanced settings
 - src - The directory with a Magento 2 source code
 
 ## Before You Get Started
@@ -15,7 +15,7 @@ For the predefined configurations you need to:
 3. Copy `.env`  and `global.env` file to the project directory.
 - [The Latest Version Of The .env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/.env)
 - [The Latest Version Of The global.env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/global.env)
-4. Create an empty directory with the name: `dev`  (Optional)
+4. Create an empty directory with the name: `dev`
 5. Rename the YML file to `docker-compose.yml`
 6. Edit `.env` file [(View Instructions)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#edit-the-env-file)
 7. Edit `global.env` file (Optional)
