@@ -3,8 +3,8 @@ It contains:
 - Traefik - As reverse proxy and request router between containers
 - Portainer - Container management system
 - MailHog - An Email catcher. Emails from all containers will be delivered to the MailHog
-- MariaDB - Database. The database instance is shared between containers what let you use several containers at the same time.
-- Adminer - Database management.
+- MariaDB - The database instance, it is shared between containers what let you use several containers at the same time.
+- Adminer - A database management tool.
 
 ## Get Started
 For the basic usage you don't need to modify any of this configurations
