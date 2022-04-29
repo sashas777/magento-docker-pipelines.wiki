@@ -31,7 +31,7 @@ For the basic usage you don't need to modify any of this configurations
 | Portainer   | https://portainer.local.test/| admin/admin         |
 | Mailhog | https://mailhog.local.test/|N/A  |
 | Database | 127.0.0.1:3306| root/magento2 OR magento2/magento2  |
-| Adminer | https://adminer.local.test/| N/A  |
+| Adminer | https://adminer.local.test/| root/magento2 OR magento2/magento2  |
 
 **NOTE:** The **Portainer** may give an option to select which environment you want to use. In this case select "Docker"
 
