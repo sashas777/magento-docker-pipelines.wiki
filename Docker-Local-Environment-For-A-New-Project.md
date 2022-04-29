@@ -60,6 +60,6 @@ docker-compose up -d
 ```
 
 ## Pre-configured Local Environment YML Files
-- Magento 2 + Redis + ElasticSearch + RabbitMQ
-- Magento 2 + Redis + ElasticSearch + RabbitMQ + Varnish
-- Magento 2 + Redis + ElasticSearch + RabbitMQ + PWA
+- Magento 2 + Redis + Elasticsearch + RabbitMQ
+- Magento 2 + Redis + Elasticsearch + RabbitMQ + Varnish
+- Magento 2 + Redis + Elasticsearch + RabbitMQ + PWA
