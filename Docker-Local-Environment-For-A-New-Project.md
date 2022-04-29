@@ -10,12 +10,12 @@ The docker local environment containers in the basic configuration have 3 files 
 
 ## Get Started In 10 Steps
 For the predefined configurations you need to: 
-1. Create a project directory. In the project directory create a directory with name `src`. The `src` directory will have project's Magento 2 code.
-2. Copy a YML file with a pre-configured values to the project directory. [(List Of Pre-configured YML Files)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#pre-configured-local-environment-yml-files)
-3. Copy `.env`  and `global.env` file to the project directory.
+1. Create a project directory. Create an empty directory with the name: `dev`. Create an empty directory with the name: `src`.
+2. Copy Magento 2 source code to the `src` directory.
+3. Copy a YML file with a pre-configured values to the project directory. [(List Of Pre-configured YML Files)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#pre-configured-local-environment-yml-files)
+4. Copy `.env`  and `global.env` file to the project directory.
 - [The Latest Version Of The .env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/.env)
-- [The Latest Version Of The global.env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/global.env)
-4. Create an empty directory with the name: `dev`
+- [The Latest Version Of The global.env File](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/global.env) 
 5. Rename the YML file to `docker-compose.yml`
 6. Edit `.env` file [(View Instructions)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#edit-the-env-file)
 7. Edit `global.env` file (Optional)
