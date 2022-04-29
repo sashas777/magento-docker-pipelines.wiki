@@ -1,6 +1,6 @@
 ## Enable GitLab CI/CD and Add Variables
 
-### Enable GitLab CI/CD pipelines
+### Enable GitLab CI/CD Pipelines
 
 To enable or disable GitLab CI/CD pipelines in your project:
 
