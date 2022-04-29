@@ -1,3 +1,9 @@
+## Before Start
+
+Please review the [Pipeline Configuration](https://github.com/sashas777/magento-docker-pipelines/wiki/Pipeline-Configuration)
+
+***
+
 ## Enable Pipelines and Add Variables
 ### Enable Pipelines
 To configure pipeline, in Bitbucket go to your repository, open "Repository Settings" from the left navigation bar and select Pipelines->Settings->Enable pipelines. 
