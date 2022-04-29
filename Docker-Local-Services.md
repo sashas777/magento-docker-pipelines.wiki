@@ -32,7 +32,9 @@ For the basic usage you don't need to modify any of this configurations
 | Mailhog | https://mailhog.local.test/|N/A  |
 | Database | 127.0.0.1:3306| root/magento2 OR magento2/magento2  |
 | Adminer | https://adminer.local.test/| N/A  |
+
 **NOTE:** The **Portainer** may give an option to select which environment you want to use. In this case select "Docker"
+
 ![image](https://user-images.githubusercontent.com/6912470/165885754-8dd9f6fa-a400-4936-8cc6-3752d8027887.png)
 
 ## Advanced Usage
