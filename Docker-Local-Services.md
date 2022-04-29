@@ -26,7 +26,9 @@ For the basic usage you don't need to modify any of this configurations
 | Mailhog | https://mailhog.local.test|N/A  |
 | Database | 127.0.0.1:3306| root/magento2 OR magento2/magento2  |
 
-## MariaDB Configuration
+## Advanced Usage
+
+### MariaDB Configuration
 You will notice a directory `mysql` with a single file `custom-config.cnf`. You can add adjustments to the MariaDB default configuration to this file.
 After you revised the file you need to restart containers to apply changes. From the Local_Services directory run following commands:
 
