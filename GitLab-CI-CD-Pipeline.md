@@ -42,6 +42,8 @@ To setup pipeline:
 2. Rename it to .gitlab-ci.yml
 3. Make changes if necessary  ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Gitlab-Pipelines#add-a-3rd-party-composer-credentials))
 
+***
+
 ## Changes To The YML File
 There are multiple changes that may apply for a pipeline.
 
