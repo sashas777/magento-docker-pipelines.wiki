@@ -1,0 +1,37 @@
+Docker Local Services is a stack of containers that shared between all environments.
+It contains:
+- Traefik - As reverse proxy and request router between containers
+- Portainer - Container management system
+- MailHog - An Email catcher. Emails from all containers will be delivered to the MailHog
+- MariaDB - Database. The database instance is shared between containers what let you use several containers at the same time.
+
+## Get Started
+For the basic usage you don't need to modify any of this configurations
+1. Copy folder Local_Services to your local machine
+2. Navigate into the directory Local_Services 
+3. Execute `docker-compose up -d` to start containers
+4. Add entries to your local hosts file:
+```
+127.0.0.1 traefik.local.test
+127.0.0.1 portainer.local.test
+127.0.0.1 mailhog.local.test
+```
+5. Verify in browser each of the urls above. 
+
+## Access
+| Service| Host | Username/Password         |
+|:--------------------|:-----|:---------------|
+| Traefik   | https://traefik.local.test   | N/A |
+| Portainer   | https://portainer.local.test| admin/admin         |
+| Mailhog | https://mailhog.local.test|N/A  |
+| Database | 127.0.0.1:3306| root/magento2 OR magento2/magento2  |
+
+## MariaDB Configuration
+You will notice a directory `mysql` with a single file `custom-config.cnf`. You can add adjustments to the MariaDB default configuration to this file.
+After you revised the file you need to restart containers to apply changes. From the Local_Services directory run following commands:
+
+```
+docker-compose stop
+docker-compose up -d 
+```
+
