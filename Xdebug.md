@@ -13,7 +13,9 @@ Add a new server with the following information:
 
 2. PHP Debug
 Select File Settings->Languages and Frameworks->PHP Debug
+
 ![image](https://user-images.githubusercontent.com/6912470/166099165-5f62a375-b3c9-4d90-96ee-5c8a105710fe.png)
 
 3. Listen for Incoming Connections
+
 ![image](https://user-images.githubusercontent.com/6912470/166099174-3f82d143-b92e-4ea4-8798-042e135b9a8d.png)
