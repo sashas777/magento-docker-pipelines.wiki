@@ -57,5 +57,5 @@ The following example where .env file has the value `WEBSITE_DOMAIN=mag22.test`
 | Elasticsearch| elasticsearch.${WEBSITE_DOMAIN} | Example: `elasticsearch.mag22.test` |
 | RabbitMQ| rabbitmq.${WEBSITE_DOMAIN} | Example: `rabbitmq.mag22.test`  |
 | Redis | redis.${WEBSITE_DOMAIN} |  Example: `redis.mag22.test`  |
-| Varnish| TBD |  TBD   |
+| Varnish| varnish.${WEBSITE_DOMAIN} |  Example: `varnish.mag22.test`|
 | PWA| TBD |  TBD   |
