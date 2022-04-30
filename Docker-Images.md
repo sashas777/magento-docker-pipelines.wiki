@@ -38,14 +38,14 @@ Any request to update/add/edit an image can be submitted on the [Github Issue Tr
 ## Redis
 | Image | Version | OS/ARCH |
 |:--------------------|:-----|:---------------|
-| sashas777/magento-redi:7.0| 7.0| linux/amd64|
-| sashas777/magento-redi:6.5| 6.5 | linux/amd64|
+| sashas777/magento-redi:6.2| 6.2| linux/amd64|
+| sashas777/magento-redi:5.0| 5.0 | linux/amd64|
 
 ## Varnish
 | Image | Version | OS/ARCH |
 |:--------------------|:-----|:---------------|
-| sashas777/magento-varnish:6.2| 6.2| linux/amd64|
-| sashas777/magento-varnish:5.0| 5.0 | linux/amd64|
+| sashas777/magento-varnish:7.0| 7.0| linux/amd64|
+| sashas777/magento-varnish:6.5| 6.5 | linux/amd64|
  
 
 ## MailHog
