@@ -43,9 +43,9 @@ docker-compose up -d
 | PROJECT_NAME| Y | The project name should be unique in order to run several projects at the same time. Usually it is part of the domain above.<br/> Example: `mag22`  |
 
 ## Pre-configured Local Environment YML Files
-- Magento 2 + Redis + Elasticsearch + RabbitMQ [View]()
-- Magento 2 + Redis + Elasticsearch + RabbitMQ + Varnish [View]()
-- Magento 2 + Redis + Elasticsearch + RabbitMQ + PWA [View]()
+- Magento 2 + Redis + Elasticsearch + RabbitMQ [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.yml)
+- Magento 2 + Redis + Elasticsearch + RabbitMQ + Varnish [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.varnish.yml)
+- Magento 2 + Redis + Elasticsearch + RabbitMQ + PWA [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.pwa.yml)
 
 ## Access
 **NOTE:** The ${WEBSITE_DOMAIN} variable replaced based on configuration at the .env file. [(Instructions)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#edit-the-env-file)
