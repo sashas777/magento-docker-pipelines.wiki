@@ -45,13 +45,41 @@ docker-compose up -d
 ## Pre-configured Local Environment YML Files
 - Magento 2 + Redis + Elasticsearch + RabbitMQ [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.yml)
 - Magento 2 + Redis + Elasticsearch + RabbitMQ + Varnish [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.varnish.yml)
-- Magento 2 + Redis + Elasticsearch + RabbitMQ + PWA [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.pwa.yml)
 
-## PWA (In Progress)
-`docker-compose exec cli composer require magento/pwa`
+## PWA Venia Storefront
+When you install PWA Venia Concept you will use the same docker-compose stack and frontend project will be installed locally.
+1. create a pwa folder for the frontend project. [Magento: Setup a storefront project](https://developer.adobe.com/commerce/pwa-studio/tutorials/setup-storefront/)
+2. Install PWA package for your Magento 2 store:
+```
+docker-compose exec -u www cli composer require magento/pwa
+docker-compose exec -u www cli bin/magento setup:upgrade
+```
+3. (Optional) Install [Sample Data] (https://developer.adobe.com/commerce/pwa-studio/guides/packages/venia/sample-data/) for the sample data
+4. Make sure that your local environment has Node >= 16  [Minimum requirements](https://developer.adobe.com/commerce/pwa-studio/tutorials/#minimum-requirements)
+```
+node -v
+```
+5. Setup a storefront project locally [Magento Instructions](https://developer.adobe.com/commerce/pwa-studio/tutorials/setup-storefront/)
 
-##  PWA Venia Concept Sample Data
-Please follow [Magento Guide](https://developer.adobe.com/commerce/pwa-studio/guides/packages/venia/sample-data/) for the sample data
+```
+npm init @magento/pwa
+
+```
+
+6. Edit pwa/.env
+At the PWA project’s root directory edit the .env file: 
+- Modify the variable MAGENTO_BACKEND_URL to be same as your Magento URL and MAGENTO_BACKEND_EDITION is a correct Magento edition.
+
+7. Run development server
+```
+npm run watch
+```
+After this you will see information on how to access the Development instance. 
+
+For Example:
+
+![image](https://user-images.githubusercontent.com/6912470/166098158-879f76b2-17c0-4186-8d4a-a9124c9d5a07.png)
+
 
 ## Access
 **NOTE:** The ${WEBSITE_DOMAIN} variable replaced based on configuration at the .env file. [(Instructions)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment#edit-the-env-file)
