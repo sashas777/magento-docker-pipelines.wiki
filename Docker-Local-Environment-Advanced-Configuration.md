@@ -52,6 +52,97 @@ volumes:
 
 ```
 
-## XDebug
-##  Fpm/Web/Cli/Nginx/Varnish
+##  FPM/CLI Container Variables
+ 
+| Variable| Description         |
+|:--------------------|:---------------|
+| MAGENTO_ROOT|Magento working directory inside docker container. <br/> Default: `/var/www/magento`|
 
+## Web Container Variables
+ 
+| Variable| Description         |
+|:--------------------|:---------------|
+| FPM_HOST|Docker host for PHP-FPM Service. <br/> Default: `fpm`|
+| FPM_PORT|Port. <br/> Default: `9000`|
+| NGINX_WORKER_PROCESSES|[Defines the number of worker processes.](http://nginx.org/en/docs/ngx_core_module.html#worker_processes) <br/> Default: `1`|
+| NGINX_WORKER_CONNECTIONS|[Sets the maximum number of simultaneous connections that can be opened by a worker process.](http://nginx.org/en/docs/ngx_core_module.html#worker_connections) <br/> Default: `1024`|
+| UPSTREAM_HOST| A host were Nginx will listen for incoming connections. <br/> Default: `web`|
+| UPSTREAM_PORT| A port were Nginx will listen for incoming connections. <br/> Default: `8080`|
+| MAGENTO_ROOT|Magento working directory inside docker container. <br/> Default: `/var/www/magento`|
+
+## Varnish Custom VCL File
+1. Copy a new VCL File to your project directory's dev folder. (Example: `default.vcl`)
+2. Edit docker-compose.yml file: Add volume with path to default.vcl to the varnish container:
+```
+  varnish:
+    image: 'sashas777/magento-varnish:7.0'
+    container_name: ${PROJECT_NAME}-varnish
+    hostname: varnish.${WEBSITE_DOMAIN}
+    restart: unless-stopped
+    volumes:
+      - ./dev/default.vcl:/etc/varnish/default.vcl  --- New Line
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.${PROJECT_NAME}-varnish.tls=true
+      - traefik.http.routers.${PROJECT_NAME}-varnish.priority=1
+      - traefik.http.routers.${PROJECT_NAME}-varnish.rule=Host(`varnish.${WEBSITE_DOMAIN}`)
+      - traefik.http.services.${PROJECT_NAME}-varnish.loadbalancer.server.port=80
+```
+3. Restart containers:
+```
+docker-compose stop
+docker-compose up -d
+```
+
+## Xdebug
+When you decide to use Xdebug for you project follow these steps:
+1. Copy [php-xdebug.ini](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/dev/php-xdebug.ini) file to your project directory's dev folder. 
+2. Edit docker-compose.yml file: Add volume with php-xdebug.ini to the fpm container:
+```
+  fpm:
+    image: 'sashas777/magento-php:7.4-fpm'
+    container_name: ${PROJECT_NAME}-fpm
+    hostname: fpm.magento2.docker
+    ports:
+      - 9000
+    env_file:
+      - ./global.env
+    restart: unless-stopped
+    volumes:
+      - ./src:/var/www/magento:rw
+      - ./dev/php-xdebug.ini:/usr/local/etc/php/conf.d/zz-xdebugsettings.ini -- New Line
+```
+3. Restart containers:
+```
+docker-compose stop
+docker-compose up -d
+```
+
+## Modify Magento Nginx Configuration
+You may want to use a custom Magento 2 Nginx configuration. [(Built-in Config)](https://github.com/sashas777/magento-docker/blob/master/nginx/1.9/etc/nginx.conf.sample) For this you will need to mount a new volume to the web container.
+For example you want to use a new [nginx.conf.sample](https://github.com/magento/magento2/blob/2.4-develop/nginx.conf.sample):
+1. Copy it to the project's dev directory
+2. Edit docker-compose.yml file: Add volume with nginx.conf.sample to the web container:
+```
+  web:
+    image: 'sashas777/magento-nginx:latest'
+    container_name: ${PROJECT_NAME}-web
+    depends_on:
+      - fpm
+    env_file:
+      - ./global.env
+    restart: unless-stopped
+    volumes:
+      - ./src:/var/www/magento:rw
+      - ./dev/nginx.conf.sample:/etc/nginx/magento.conf.sample -- New Line
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.${PROJECT_NAME}-web.tls=true
+      - traefik.http.routers.${PROJECT_NAME}-web.rule=Host(`${WEBSITE_DOMAIN}`)
+      - traefik.http.services.${PROJECT_NAME}-web.loadbalancer.server.port=8080
+```
+3. Restart containers:
+```
+docker-compose stop
+docker-compose up -d
+```
