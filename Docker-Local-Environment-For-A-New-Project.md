@@ -47,6 +47,9 @@ docker-compose up -d
 - Magento 2 + Redis + Elasticsearch + RabbitMQ + Varnish [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.varnish.yml)
 - Magento 2 + Redis + Elasticsearch + RabbitMQ + PWA [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.pwa.yml)
 
+## PWA (In Progress)
+`docker-compose exec cli composer require magento/pwa`
+
 ##  PWA Venia Concept Sample Data
 Please follow [Magento Guide](https://developer.adobe.com/commerce/pwa-studio/guides/packages/venia/sample-data/) for the sample data
 
