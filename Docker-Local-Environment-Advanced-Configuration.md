@@ -50,7 +50,7 @@ volumes:
 - ./src:/var/www/magento:rw
 - ./dev/mapping.conf:/etc/nginx/conf.d/a-mapping.conf
 
-``
+```
 
 ## XDebug
 ##  Fpm/Web/Cli/Nginx/Varnish
