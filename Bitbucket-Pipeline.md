@@ -40,6 +40,30 @@ To setup pipeline:
 1. Copy the example YML file: https://github.com/sashas777/magento-docker-pipelines/blob/master/pipelines/BitBucket_Pipelines/bitbucket-pipelines.yml to the Bitbucket repository root.
 2. Make changes if necessary ([Changes To The YML File](https://github.com/sashas777/magento-docker-pipelines/wiki/Bitbucket-Pipeline#changes-to-the-yml-file))
 
+## Pipeline For a API-Functional Tests (In Progress)
+[Example In Progress](https://github.com/sashas777/magento-docker-pipelines/blob/master/pipelines/BitBucket_Pipelines/api-functional.bitbucket-pipelines.yml)
+
+### What are API-Functional Tests?
+The Web API testing framework allows you to test Magento Web API from the client application point of view. The tests can be used with either
+REST or SOAP. The REST or SOAP adapter that runs the tests is specified in PHPUnit configuration
+
+## Get Started
+For this pipeline would need to prepare PHPUnit configuration files and place them into the Magento project's dev/config/ folder.
+The Each file exists at  a standard Magento 2 installation:
+
+- dev/tests/api-functional/config/config-global.php -- Magento DB connection configuration
+- dev/tests/api-functional/config/install-config-mysql.php -- MySql connection configuration
+- dev/tests/api-functional/phpunit.xml
+
+### phpunit.xml
+PHPUnit configuration for Web API functional tests. It would be. ./../../vendor/{company}/*/Test/Api
+```
+<testsuite name="Born Web API Functional Tests">
+   <directory suffix="Test.php">../../../app/code/{company}/*/Test/Api</directory>
+</testsuite>
+```
+ 
+
 ***
 
 ## Changes To The YML File
