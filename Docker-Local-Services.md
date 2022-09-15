@@ -5,6 +5,7 @@ It contains:
 - MailHog - An Email catcher. Emails from all containers will be delivered to the MailHog
 - MariaDB - The database instance, it is shared between containers what let you use several containers at the same time.
 - Adminer - A database management tool.
+- SSH Agent - A ssh-agent that let you use your ssh keys in the CLI container
 
 ## Before You Get Started
 1. Install docker and docker-compose
@@ -65,12 +66,22 @@ docker-compose up -d
 ```
 
 #### Database Dump
-The example of the database dump command for database named mag22: 
+An example of the database dump command for database named mag22: 
 
 ```
 docker-compose exec db sh -c 'exec mysqldump -umagento2 -pmagento2 mag22' >  {path}/dump.sql
 ```
 **NOTE:** You may need to change the username and password for a database. The example uses credentials from the [Access Section](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Services#access) 
 
+#### Add a SSH key
+You can add your local ssh key with the command (from the local services directory):
 
+```
+docker-compose exec ssh-agent  ssh-add /root/.ssh/id_rsa
+```
+
+Then verify that the key has been added with the command:
+```
+docker-compose exec ssh-agent ssh-add -l
+```
 
