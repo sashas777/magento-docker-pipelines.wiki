@@ -73,7 +73,7 @@ docker-compose exec db sh -c 'exec mysqldump -umagento2 -pmagento2 mag22' >  {pa
 ```
 **NOTE:** You may need to change the username and password for a database. The example uses credentials from the [Access Section](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Services#access) 
 
-#### Add a SSH key
+### SSH-Agent: Add a SSH key
 You can add your local ssh key with the command (from the local services directory):
 
 ```
