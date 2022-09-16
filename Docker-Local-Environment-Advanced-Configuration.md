@@ -3,7 +3,7 @@
 ![image](https://user-images.githubusercontent.com/6912470/165899548-1984ad04-9599-4384-8e7d-2ee43bd79330.png)
 
 
-## The global.env File Settings
+## The global.env File Settings / Environment Variables
 | Variable| Containers | Default Value | Description         |
 |:--------------------|:---------------|:---------------|:---------------|
 | TZ| php-cli <br/> php-fpm <br/> nginx | America/New_York |PHP timezone|
@@ -13,11 +13,20 @@
 | PHP_ENABLE_XDEBUG| php-cli <br/> php-fpm <br/> | false |   Enable XDebug for the Magento 2.|
 | DEBUG| php-cli <br/> php-fpm <br/> nginx | false | Debug docker container|
 | COMPOSER_GITHUB_TOKEN| php-cli | null | GitHub Composer Token. <br/> [Create A Token](https://github.com/settings/tokens/new)|
-| COMPOSER_MAGENTO_USERNAME| php-cli | null  |   [Magento 2 Composer MAGEID](https://devdocs.magento.com/guides/v2.4/install-gde/prereq/connect-auth.html)   |
-| COMPOSER_MAGENTO_PASSWORD| php-cli | null |   [Magento 2 Composer TOKEN](https://devdocs.magento.com/guides/v2.4/install-gde/prereq/connect-auth.html) |
+| COMPOSER_MAGENTO_USERNAME| php-cli | null  | [Magento 2 Composer MAGEID](https://devdocs.magento.com/guides/v2.4/install-gde/prereq/connect-auth.html)   |
+| COMPOSER_MAGENTO_PASSWORD| php-cli | null | [Magento 2 Composer TOKEN](https://devdocs.magento.com/guides/v2.4/install-gde/prereq/connect-auth.html) |
 | PHP_IDE_CONFIG| php-cli <br/> php-fpm  | serverName=magento | XDebug server name for PHPStorm configuration|
 | MAGENTO_ROOT| php-cli <br/> php-fpm <br/> nginx | /var/www/magento | Magento directory inside a container.|
- 
+| FPM_HOST| nginx | fpm | Name of the php-fpm for fastcgi_backend. Its rewritten per project in the docker-compose.yml|
+| FPM_PORT| nginx | 9000 | The php-fpm port for fastcgi_backend|
+| NGINX_WORKER_PROCESSES| nginx | 1| [Defines the number of worker processes.](http://nginx.org/en/docs/ngx_core_module.html#worker_processes) |
+| NGINX_WORKER_CONNECTIONS| nginx | 1024| [Sets the maximum number of simultaneous connections that can be opened by a worker process.](http://nginx.org/en/docs/ngx_core_module.html#worker_connections) |
+| UPSTREAM_HOST| nginx | web| The php-fpm host for Nginx proxy_pass|
+| UPSTREAM_PORT| nginx | 8080| The php-fpm port for Nginx proxy_pass|
+| COMPOSER_ALLOW_SUPERUSER| php-cli| 1| [COMPOSER_ALLOW_SUPERUSER](https://getcomposer.org/doc/03-cli.md#composer-allow-superuser)|
+| COMPOSER_HOME | php-cli| /var/www/composer | [COMPOSER_HOME](https://getcomposer.org/doc/03-cli.md#composer-home)|
+| NODE_VERSION| php-cli| --lts | Node version for NVM |
+
 ## Change a Docker Image
 When you want to use a different version of PHP, Elasticsearch, Redis or other service you may change it at the image node:
 ```
