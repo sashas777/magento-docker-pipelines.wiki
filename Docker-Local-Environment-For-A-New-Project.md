@@ -11,34 +11,24 @@ Example of the directory structure:
 ## Before You Get Started
 1. Install, run and verify that [Docker Local Services](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Services) working properly.
 
-## Get Started In 10 Steps
+## Get Started In 5 Steps
 For the predefined configurations you need to: 
 1. Create a project directory. Create an empty directory with the name: `dev`. Create an empty directory with the name: `src`.
 2. Copy Magento 2 source code to the `src` directory.
-3. Copy a YML file with a pre-configured values to the project directory. [(List Of Pre-configured YML Files)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment-For-A-New-Project#pre-configured-local-environment-yml-files)
-4. Update docker-compose file with correct project name. The example's project name is `mag22`
-5. Rename the YML file to `docker-compose.yml`
-6. Edit `.env` file [(View Instructions)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment-For-A-New-Project#edit-the-env-file)
-7. Edit `global.env` file (Optional) [(Instructions)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment-Advanced-Configuration#the-globalenv-file-settings)
-8. Edit `docker-compose.yml` (Optional)
-9. Add entry to the OS hosts file. For example: `mag22.test`
+3. Copy a YML file with to the project directory. [(List Of Exmaple YML Files)](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Environment-For-A-New-Project#example-local-environment-yml-files)
+4. Rename the YML file to `docker-compose.yml` and update project code and domain in the file. The example file has project code `mag22` and project domain `mag22.test`.
+5. Run containers from the project directory using the command
+```
+docker-compose up -d 
+```
+
+Don't forget to add your project domain to the your OS hosts file. For example: `mag22.test`
 ```
 127.0.0.1 mag22.test
 ```
 **NOTE:** The hosts file location may be unique to a OS. The common hosts file path is C:\Windows\System32\drivers\etc for Windows or /etc/hosts for Linux
 
-10. Run containers from the project directory using the command
-```
-docker-compose up -d 
-```
-### Edit The .env File
-| Variable| Change Required | Description         |
-|:--------------------|:-----|:---------------|
-| COMPOSE_CONVERT_WINDOWS_PATHS| N   | Enable path conversion from Windows-style to Unix-style in volume definitions. Users of Docker Machine on Windows should always set this. Defaults to 0. Supported values: true or 1 to enable, false or 0 to disable. |
-| WEBSITE_DOMAIN| Y | A Local domain for a Magento 2 project. <br/> Example: `mag22.test` |
-| PROJECT_NAME| Y | The project name should be unique in order to run several projects at the same time. Usually it is part of the domain above.<br/> Example: `mag22`  |
-
-## Pre-configured Local Environment YML Files
+## Example Local Environment YML Files
 - Magento 2 + Redis + Elasticsearch + RabbitMQ [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.yml)
 - Magento 2 + Redis + Elasticsearch + RabbitMQ + Varnish [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.varnish.yml)
 
