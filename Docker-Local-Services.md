@@ -66,10 +66,10 @@ docker-compose up -d
 ```
 
 #### Database Dump
-An example of the database dump command for database named mag22: 
+An example of the database dump command for database named magento: 
 
 ```
-docker-compose exec db sh -c 'exec mysqldump -umagento2 -pmagento2 mag22' >  {path}/dump.sql
+docker-compose exec db sh -c 'exec mysqldump -umagento -pmagento magento' >  {path}/dump.sql
 ```
 **NOTE:** You may need to change the username and password for a database. The example uses credentials from the [Access Section](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Services#access) 
 
