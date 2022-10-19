@@ -14,7 +14,7 @@ It contains:
 
 ## Get Started
 For the basic usage you don't need to modify any of this configurations
-1. Copy folder Local_Services to your local machine
+1. Copy folder [Local_Services](https://github.com/sashas777/magento-docker-pipelines/tree/master/local/Local_Services) to your local machine
 2. Navigate into the directory Local_Services 
 3. Execute `docker-compose up -d` to start containers.
 4. Add entries to your local hosts file:
