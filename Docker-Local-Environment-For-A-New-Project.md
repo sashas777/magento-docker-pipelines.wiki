@@ -1,8 +1,6 @@
-The docker local environment containers in the basic configuration have 3 files and 2 directories:
-- .env - Environment variables configuration
+The docker local environment containers in the basic configuration have 1 file and 2 directories:
 - docker-compose.yml - Docker compose stack
-- global.env - Docker environment variables configuration
-- dev - The directory used to keep stored data for containers and advanced settings
+- dev - The directory used to keep stored data for rabbitmq and redis
 - src - The directory with a Magento 2 source code
 
 Example of the directory structure:
