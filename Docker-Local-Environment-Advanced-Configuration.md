@@ -3,7 +3,7 @@
 ![image](https://user-images.githubusercontent.com/6912470/165899548-1984ad04-9599-4384-8e7d-2ee43bd79330.png)
 
 
-## The global.env File Settings / Environment Variables
+## The Container's Environment Variables
 | Variable| Containers | Default Value | Description         |
 |:--------------------|:---------------|:---------------|:---------------|
 | TZ| php-cli <br/> php-fpm <br/> nginx | America/New_York |PHP timezone|
