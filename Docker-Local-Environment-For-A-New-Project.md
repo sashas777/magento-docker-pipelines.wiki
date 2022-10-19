@@ -32,7 +32,7 @@ Don't forget to add your project domain to the your OS hosts file. For example: 
 - Magento 2 + Redis + Elasticsearch + RabbitMQ [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.yml)
 - Magento 2 + Redis + Elasticsearch + RabbitMQ + Varnish [View](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/docker-compose.varnish.yml)
 
-## PWA Venia Storefront
+## PWA Venia Storefront Example
 When you install PWA Venia Concept you will use the same docker-compose stack and frontend project will be installed locally.
 1. create a pwa folder for the frontend project. [Magento: Setup a storefront project](https://developer.adobe.com/commerce/pwa-studio/tutorials/setup-storefront/)
 2. Install PWA package for your Magento 2 store:
