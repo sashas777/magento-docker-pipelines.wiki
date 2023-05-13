@@ -39,24 +39,40 @@ Add a request for a new image at the [Github Issue Tracker](https://github.com/s
 ## PHP Sendmail
 All PHP containers have Sendmail connected to the MailHog served by [Local Services](https://github.com/sashas777/magento-docker-pipelines/wiki/Docker-Local-Services).
 
-You may rewrite it at a container level. Create file at `./dev/phpmail.ini` with custom configuration then modify the docker-compose.yml file by adding the following line to the volumes section of the fpm service. The modified volumes section would look like:
+You may rewrite it at a container level. Create a file at `./dev/phpmail.ini` with custom configuration then modify the docker-compose.yml file by adding the following line to the volumes section of the fpm service. The modified volumes section would look like this:
 ```
 volumes:
 - ./src:/var/www/magento:rw
 - ./dev/php-mail.ini:/usr/local/etc/php/conf.d/zz-mail.ini
 ```
 
-## Multi-Domains Configuration
-By the default Nginx configured for one website. [(Configuration)](https://github.com/sashas777/magento-docker/blob/master/nginx/1.9/etc/mapping.conf)
+## Multi-Store Configuration
+There are 2 options to configure a multi-store website:
+1. You can leverage the `magento-vars.php` [Documentation (Modify Variables Chapter)](https://experienceleague.adobe.com/docs/commerce-cloud-service/user-guide/configure-store/multiple-sites.html). The system has a [default version](https://github.com/magento/magento-cloud/blob/master/magento-vars.php) of the file but you can replace it by yours. In the case when your file is in `src/magento-vars.php` you will need to modify `docker-compose.yml` following way:
+```
+  fpm:
+    image: 'sashas777/magento-php:8.1-fpm'
+....
+    volumes:
+      - ./src:/var/www/magento:rw
+      - ./src/magento-vars.php:/var/www//magento-vars.php:ro -- New Line
+....
+```
+
+2. By default, Nginx is configured for one website. [(Configuration)](https://github.com/sashas777/magento-docker/blob/master/nginx/1.9/etc/mapping.conf)
 If you wish to modify it you can rewrite it at the dock-compose.yml file by adding the following line to the volumes section of the **web** service. 
 
 /mapping.conf file with the configuration you need and then modify the docker-compose.yml file by adding the following line for web service:
 - ./dev/mapping.conf:/etc/nginx/conf.d/a-mapping.conf
 
 ```
+  web:
+    image: 'sashas777/magento-nginx:latest'
+....
 volumes:
 - ./src:/var/www/magento:rw
 - ./dev/mapping.conf:/etc/nginx/conf.d/a-mapping.conf
+...
 
 ```
 
@@ -64,7 +80,7 @@ volumes:
  
 | Variable| Description         |
 |:--------------------|:---------------|
-| MAGENTO_ROOT|Magento working directory inside docker container. <br/> Default: `/var/www/magento`|
+| MAGENTO_ROOT|Magento working directory inside the docker container. <br/> Default: `/var/www/magento`|
 
 ## Web Container Variables
  
@@ -76,11 +92,11 @@ volumes:
 | NGINX_WORKER_CONNECTIONS|[Sets the maximum number of simultaneous connections that can be opened by a worker process.](http://nginx.org/en/docs/ngx_core_module.html#worker_connections) <br/> Default: `1024`|
 | UPSTREAM_HOST| A host were Nginx will listen for incoming connections. <br/> Default: `web`|
 | UPSTREAM_PORT| A port were Nginx will listen for incoming connections. <br/> Default: `8080`|
-| MAGENTO_ROOT|Magento working directory inside docker container. <br/> Default: `/var/www/magento`|
+| MAGENTO_ROOT|Magento working directory inside a docker container. <br/> Default: `/var/www/magento`|
 
 ## Varnish Custom VCL File
 1. Copy a new VCL File to your project directory's dev folder. (Example: `default.vcl`)
-2. Edit docker-compose.yml file: Add volume with path to default.vcl to the varnish container:
+2. Edit docker-compose.yml file: Add volume with a path to default.vcl to the varnish container:
 ```
   varnish:
     image: 'sashas777/magento-varnish:7.0'
@@ -103,7 +119,7 @@ docker-compose up -d
 ```
 
 ## Xdebug
-When you decide to use Xdebug for you project follow these steps:
+When you decide to use Xdebug for your project follow these steps:
 1. Copy [php-xdebug.ini](https://github.com/sashas777/magento-docker-pipelines/blob/master/local/Local_Environment/dev/php-xdebug.ini) file to your project directory's dev folder. 
 2. Edit docker-compose.yml file: Add volume with php-xdebug.ini to the fpm container:
 ```
@@ -128,7 +144,7 @@ docker-compose up -d
 
 ## Modify Magento Nginx Configuration
 You may want to use a custom Magento 2 Nginx configuration. [(Built-in Config)](https://github.com/sashas777/magento-docker/blob/master/nginx/1.9/etc/nginx.conf.sample) For this you will need to mount a new volume to the web container.
-For example you want to use a new [nginx.conf.sample](https://github.com/magento/magento2/blob/2.4-develop/nginx.conf.sample):
+For example, you want to use a new [nginx.conf.sample](https://github.com/magento/magento2/blob/2.4-develop/nginx.conf.sample):
 1. Copy it to the project's dev directory
 2. Edit docker-compose.yml file: Add volume with nginx.conf.sample to the web container:
 ```
